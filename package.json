@@ -1,30 +1,16 @@
 {
-  "name": "locus-control",
+  "name": "calm",
   "private": true,
   "version": "1.0.0",
+  "description": "CALM: study tools for Classical Control Systems, TE 385, COE 381 and MATH 351",
   "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc --noEmit && vite build && node scripts/prune-fonts.mjs",
-    "test": "tsx test/math.test.ts"
-  },
-  "dependencies": {
-    "@fontsource/inter": "^6.0.1",
-    "@fontsource/jetbrains-mono": "^6.0.1",
-    "katex": "^0.16.47",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "vite": "^5.4.21",
-    "@vitejs/plugin-react": "^4.7.0",
-    "typescript": "^5.9.3",
-    "@types/react": "^18.3.33",
-    "@types/react-dom": "^18.3.7",
-    "@types/katex": "^0.16.8",
-    "tailwindcss": "^3.4.19",
-    "postcss": "^8.5.35",
-    "autoprefixer": "^10.7.1",
-    "tsx": "^4.23.16"
+    "setup": "npm ci --no-audit --no-fund --prefix courses/control && npm ci --no-audit --no-fund --prefix courses/te385 && npm ci --no-audit --no-fund --prefix courses/coe381",
+    "build": "node scripts/build.mjs",
+    "test": "npm test --prefix courses/control && npm test --prefix courses/te385 && npm test --prefix courses/coe381",
+    "preview": "node scripts/serve.mjs"
   }
 }

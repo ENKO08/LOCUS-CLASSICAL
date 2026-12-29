@@ -1,65 +1,64 @@
-# Locus — Classical Control Systems, animated
+# CALM
 
-An interactive companion to the Classical Control Systems lecture notes (Lectures 2–7, Unit 3 Stability,
-Root Locus Method, Introduction to Compensation). React + TypeScript + Tailwind CSS, with HTML5 Canvas
-and SVG for every plot. Nothing is pre-drawn: every curve comes from the math engine.
+Study tools for four courses in one site. Each course has its own explanations, things to try and
+exam-style questions with worked solutions. Progress is saved in the student's browser.
 
-## What is inside
+| Folder | Course | What it is | Built with |
+| --- | --- | --- | --- |
+| `hub/` | CALM home page | Links to every course and shows each student's progress | Plain HTML |
+| `courses/control/` | Classical Control Systems | Lessons, pole–zero simulator, Mastery Lab, videos | Vite 5, React 18, Tailwind 3 |
+| `courses/te385/` | TE 385 Signals and Systems | Convolution and recursion simulator, labs, timed exams | Vite 8, React 19, Tailwind 4 |
+| `courses/coe381/` | COE 381 Microprocessors | 8085-style CPU simulator, labs, timed exams | Vite 8, React 19, Tailwind 4 |
+| `courses/math351/` | MATH 351 Numerical Analysis | Practice CBE: mock papers and lecture drills | Plain HTML and JavaScript |
 
-- **Simulator** (`#sim`): drag poles and zeros on the s-plane (ζ rays, ωn circles, settling-time lines,
-  live σ/ωd/θ geometry). The step, impulse, ramp or ½t² response updates as you drag, with tr, tp, %OS,
-  ts (2 % and 5 %) and e(∞) measured from the simulated curve and compared with the second-order
-  formulas. A mass–spring–damper moves in sync with y(t). Root-locus mode sweeps K and draws every
-  sketching rule live (real-axis segments, asymptotes, break points, departure/arrival angles,
-  jω crossings with their gain). Right-half-plane poles flash UNSTABLE and the plot clamps;
-  jω-axis poles show sustained oscillation.
-- **28 lessons in 7 parts** (`#l-<id>`) that follow the notes in order, each opening with an
-  "In plain words" summary and links to what to read first, then derivations, the notes' worked
-  examples, embedded widgets and "Load in Simulator" buttons, and ending with a "Watch next" list of
-  YouTube videos (Neso Academy first; Brian Douglas, 3Blue1Brown, Christopher Lum, MIT OCW and Welch Labs
-  where Neso's series stops). Part 0, Foundations, covers what the notes take for granted: open and
-  closed loop, complex numbers, roots and completing the square, exponentials and differential equations.
-- **Midsem prep**: three lessons — RLC circuits with impedances, reducing feedback diagrams step by step
-  (eight walk-throughs), and finding rise/peak/settling time and c(t) from a block diagram — each with a
-  practice set in the Mastery Lab.
-- **Mastery Lab** (`#lab`, `#challenges`): 105 problems. Answers can be numbers or whole expressions
-  (for example `G1G2/(1+G1H1+G1G2)` or `1 - e^(-3t)(cos(4t) + 0.75 sin(4t))`), checked by evaluating both
-  sides at random values; many have step-by-step solutions that open one step at a time. Plus 9 sandbox
-  challenges validated live against the simulated response.
+## Run it on your computer
 
-## Code map
+You need Node.js 22.12 or newer (`node -v` to check).
 
-| Path | What it does |
-|---|---|
-| `src/math/controlMath.ts` | Transfer functions, poles/zeros, DC gain, stability, step/impulse/ramp responses (closed form for 1st/2nd order, RK4 otherwise), measured specs, second-order formulas, error constants |
-| `src/math/rootLocus.ts` | Branch tracing and Rules 4–8 |
-| `src/math/routh.ts` | Routh table with ε, row-of-zeros/auxiliary polynomial, K-range search |
-| `src/math/mason.ts` | Mason's gain formula with symbolic gains |
-| `src/math/partialFractions.ts` | Expansion with repeated/complex poles and improper fractions |
-| `src/math/poly.ts`, `complex.ts`, `format.ts`, `expr.ts` | Polynomials and roots, complex numbers, LaTeX output, safe answer parser |
-| `src/store/sim.ts` | Simulator state, presets, animated transitions |
-| `src/components/` | s-plane, response plot, mass–spring–damper, readouts, simulator layout |
-| `src/widgets/` | Lesson widgets (Mason lab, Routh lab, block-diagram renderer `bd.tsx`, circuits and the RLC workbench, the find-the-time calculator, foundations widgets, …) |
-| `src/lessons/` | Lesson text (a small Markdown dialect with `$math$`, `@sim` and `@widget`), `plain.ts` (plain-words summaries), `videos.ts` (video links) |
-| `src/lab/` | Practice problems (`problems.ts`, `midsem.ts`), block-diagram data and reduction walks (`bdData.ts`), sandbox challenges |
-| `src/presets.ts` | Every simulator example taken from the notes |
-
-## Run it
-
-```bash
-npm install
-npm run dev        # local development server
-npm test           # 140 checks: the math engine against the notes' worked examples, every midsem answer
-                   # against Mason's formula or the formulas, and every content link
-npm run build      # static site in dist/
+```
+npm run setup     # installs each course's packages
+npm run build     # builds everything into dist/
+npm run preview   # opens the built site at http://localhost:4173
+npm test          # runs every course's tests
 ```
 
-`dist/` uses relative paths, so it can be hosted anywhere: drag the folder onto Netlify Drop, or push it
-to a GitHub repository and turn on GitHub Pages for that folder.
+To work on one course, go into its folder and use its own scripts, for example
+`cd courses/te385 && npm run dev`. Each course's README says how to add questions or lessons.
 
-## Notes
+## How the pieces fit
 
-- Bode plots are not included: the lecture notes do not cover frequency response.
-- Progress is stored in the browser's localStorage only.
-- Videos open on YouTube. When the site is hosted on its own (not inside the Claude viewer) they show
-  thumbnails and can also play inline.
+- The courses use different versions of Vite, React and Tailwind, so each one installs and builds on its own.
+- `scripts/build.mjs` builds the three React courses, copies MATH 351 as it is, and puts the home page at `dist/index.html`:
+
+  ```
+  dist/index.html      CALM home page
+  dist/control/        Classical Control Systems
+  dist/te385/          TE 385
+  dist/coe381/         COE 381
+  dist/math351/        MATH 351
+  ```
+
+- The numbers on the home page cards (lessons, labs, questions, papers) are counted from each course's
+  source when you build (`scripts/counts.mjs`), so they stay right when you add questions.
+- Every course links back to the home page with `../index.html`.
+- Each course saves progress under its own key in the browser's local storage: `locus-control-progress-v1`,
+  `te385:v1:…`, `coe381:v1:…` and `math351-cbe-v1`. The home page reads them to show progress on each card.
+  Keep these keys as they are, or students lose their progress. The control key still says "locus" on purpose.
+
+## Deploy on Vercel
+
+`vercel.json` already sets the install command (`npm run setup`), the build command (`npm run build`) and the
+output folder (`dist`). Import the GitHub repository in Vercel and deploy; there is nothing else to set.
+`package.json` asks Vercel for Node 22.
+
+## Add another course
+
+1. Put it in `courses/<name>/`.
+2. If it needs a build, add its name to `BUILT` in `scripts/build.mjs` and to the `setup` and `test` scripts in
+   `package.json`. If it is plain HTML, add it to `COPIED` instead.
+3. Give it a link back to `../index.html`.
+4. Add its card to `hub/index.html`, and if you want its numbers counted, add them to `scripts/counts.mjs`.
+
+## Credits
+
+The home page uses Inter (SIL Open Font License 1.1) and KaTeX's Main font (MIT). Their licences are in `hub/fonts/`.

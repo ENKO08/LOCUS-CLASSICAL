@@ -1,4 +1,6 @@
 node_modules/
 dist/
-test/shots/
 .vercel/
+test/shots/
+*.log
+.DS_Store
