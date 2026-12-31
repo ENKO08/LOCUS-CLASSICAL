@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { calmTheme } from '../../theme/inline.mjs';
 import { resolve } from 'node:path';
 
 // One build, five course pages. Each page is <code>/index.html; the framework, React, KaTeX and the
@@ -9,7 +10,7 @@ export const PAGES = ['coe363', 'stat392', 'te385', 'coe381', 'math351'];
 
 export default defineConfig({
   base: './',
-  plugins: [react()],
+  plugins: [react(), calmTheme()],
   build: {
     outDir: 'dist',
     emptyOutDir: true,

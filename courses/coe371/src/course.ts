@@ -6,5 +6,5 @@ export const COURSE = {
   standalone,
   /** suffix for page titles */
   site: standalone ? 'COE371' : 'CALM',
-  homeTitle: standalone ? 'COE371 · Microelectronics' : 'Microelectronics · CALM',
+  homeTitle: standalone ? 'COE371 | Microelectronics' : 'Microelectronics | CALM',
 };
